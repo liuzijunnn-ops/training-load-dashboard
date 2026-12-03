@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Training-load dashboard (synthetic demo)</title>
+  <style>
+    :root {
+      --fg: #1b1f23;
+      --muted: #4b5563;
+      --line: #e5e7eb;
+      --bg: #f7f5f0;
+      --card: #ffffff;
+      --accent: #0072B2;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "DejaVu Sans", "Segoe UI", system-ui, sans-serif;
+      color: var(--fg);
+      background: var(--bg);
+      line-height: 1.5;
+    }
+    header {
+      background: #16324f;
+      color: #fff;
+      padding: 1.6rem 1.4rem 1.4rem;
+    }
+    header p { margin: 0.35rem 0 0; color: #dbeafe; max-width: 52rem; }
+    main { max-width: 1100px; margin: 0 auto; padding: 1.4rem; }
+    .banner {
+      background: #fde68a;
+      color: #78350f;
+      border-radius: 8px;
+      padding: 0.75rem 1rem;
+      margin: 0 0 1.2rem;
+      font-weight: 600;
+    }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 0.75rem;
+      margin-bottom: 1.4rem;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 0.85rem 0.9rem;
+    }
+    .card .value { font-size: 1.35rem; font-weight: 700; color: var(--accent); }
+    .card .label { font-size: 0.82rem; color: var(--muted); }
+    figure {
+      margin: 0 0 1.4rem;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 0.6rem 0.6rem 0.8rem;
+    }
+    figure img { width: 100%; height: auto; display: block; }
+    figcaption { color: var(--muted); font-size: 0.88rem; padding: 0.45rem 0.3rem 0; }
+    h2 { font-size: 1.15rem; margin: 1.6rem 0 0.6rem; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--card);
+      font-size: 0.9rem;
+    }
+    th, td { border: 1px solid var(--line); padding: 0.4rem 0.5rem; text-align: right; }
+    th:first-child, td:first-child { text-align: left; }
+    th { background: #eef3f8; }
+    footer { color: var(--muted); font-size: 0.85rem; margin-top: 1.5rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Training-load dashboard</h1>
+    <p>Period 2026-01-05–2026-04-26:
+       112 days, 88 sessions, 24 rest days.
+       Local static report; no server required.</p>
+  </header>
+  <main>
+    <div class="banner">Demonstration data (synthetic). Not recordings from a real athlete.</div>
+    <div class="cards">
+      <div class="card"><div class="value">35101.0</div><div class="label">Total sRPE (AU)</div></div>
+<div class="card"><div class="value">2193.8</div><div class="label">Mean weekly sRPE</div></div>
+<div class="card"><div class="value">1.307</div><div class="label">Peak coupled ACWR (2026-04-16)</div></div>
+<div class="card"><div class="value">1.489</div><div class="label">Peak EWMA ratio (2026-01-17)</div></div>
+<div class="card"><div class="value">1.251</div><div class="label">Peak monotony (2026-03-16)</div></div>
+<div class="card"><div class="value">-2115.2</div><div class="label">Lowest Banister status (2026-01-24)</div></div>
+    </div>
+    <figure><img src="../figures/daily_load.png" alt="Daily sRPE (bars) with Edwards and Banister TRIMP overlays."><figcaption>Daily sRPE (bars) with Edwards and Banister TRIMP overlays.</figcaption></figure>
+<figure><img src="../figures/acute_chronic.png" alt="7-day and 28-day rolling means next to EWMA acute and chronic load."><figcaption>7-day and 28-day rolling means next to EWMA acute and chronic load.</figcaption></figure>
+<figure><img src="../figures/acwr.png" alt="Coupled ACWR, uncoupled ACWR, and the EWMA ratio. Cited 0.8–1.5 bands are not gold-standard thresholds."><figcaption>Coupled ACWR, uncoupled ACWR, and the EWMA ratio. Cited 0.8–1.5 bands are not gold-standard thresholds.</figcaption></figure>
+<figure><img src="../figures/monotony_strain.png" alt="Foster weekly monotony (mean/SD) and strain (monotony × weekly load)."><figcaption>Foster weekly monotony (mean/SD) and strain (monotony × weekly load).</figcaption></figure>
+<figure><img src="../figures/banister_ff.png" alt="Banister fitness–fatigue impulse–response on daily sRPE (τ1=45 d, τ2=15 d, k1=1, k2=2)."><figcaption>Banister fitness–fatigue impulse–response on daily sRPE (τ1=45 d, τ2=15 d, k1=1, k2=2).</figcaption></figure>
+<figure><img src="../figures/recovery.png" alt="Synthetic resting HR, rMSSD, sleep, and wellness. Demonstration covariates only."><figcaption>Synthetic resting HR, rMSSD, sleep, and wellness. Demonstration covariates only.</figcaption></figure>
+    <h2>Weekly monotony and strain</h2>
+    <table><thead><tr><th>week_start</th><th>n_days</th><th>weekly_load</th><th>daily_mean</th><th>daily_std</th><th>monotony</th><th>strain</th></tr></thead><tbody><tr><td>2026-01-05</td><td>7</td><td>1500.00</td><td>214.29</td><td>183.56</td><td>1.17</td><td>1751.07</td></tr><tr><td>2026-01-12</td><td>7</td><td>1800.40</td><td>257.20</td><td>226.67</td><td>1.13</td><td>2042.87</td></tr><tr><td>2026-01-19</td><td>7</td><td>2099.90</td><td>299.99</td><td>244.95</td><td>1.22</td><td>2571.67</td></tr><tr><td>2026-01-26</td><td>7</td><td>1200.20</td><td>171.46</td><td>211.84</td><td>0.81</td><td>971.43</td></tr><tr><td>2026-02-02</td><td>7</td><td>2000.10</td><td>285.73</td><td>255.44</td><td>1.12</td><td>2237.25</td></tr><tr><td>2026-02-09</td><td>7</td><td>2300.50</td><td>328.64</td><td>270.22</td><td>1.22</td><td>2797.84</td></tr><tr><td>2026-02-16</td><td>7</td><td>2600.00</td><td>371.43</td><td>324.22</td><td>1.15</td><td>2978.59</td></tr><tr><td>2026-02-23</td><td>7</td><td>1400.10</td><td>200.01</td><td>237.72</td><td>0.84</td><td>1178.02</td></tr><tr><td>2026-03-02</td><td>7</td><td>2400.50</td><td>342.93</td><td>289.07</td><td>1.19</td><td>2847.76</td></tr><tr><td>2026-03-09</td><td>7</td><td>2799.50</td><td>399.93</td><td>327.83</td><td>1.22</td><td>3415.20</td></tr><tr><td>2026-03-16</td><td>7</td><td>3199.70</td><td>457.10</td><td>365.43</td><td>1.25</td><td>4002.32</td></tr><tr><td>2026-03-23</td><td>7</td><td>1600.40</td><td>228.63</td><td>266.73</td><td>0.86</td><td>1371.78</td></tr><tr><td>2026-03-30</td><td>7</td><td>2600.30</td><td>371.47</td><td>309.95</td><td>1.20</td><td>3116.42</td></tr><tr><td>2026-04-06</td><td>7</td><td>2999.70</td><td>428.53</td><td>392.27</td><td>1.09</td><td>3276.98</td></tr><tr><td>2026-04-13</td><td>7</td><td>3400.00</td><td>485.71</td><td>447.91</td><td>1.08</td><td>3686.96</td></tr><tr><td>2026-04-20</td><td>7</td><td>1199.70</td><td>171.39</td><td>225.22</td><td>0.76</td><td>912.94</td></tr></tbody></table>
+    <footer>
+      Coupled ACWR is included for comparison and is not treated as a gold standard.
+      Recovery series are synthetic covariates, not a clinical assessment.
+      Banister status uses τ_fitness=45 d, τ_fatigue=15 d, k1=1, k2=2 on daily sRPE.
+    </footer>
+  </main>
+</body>
+</html>

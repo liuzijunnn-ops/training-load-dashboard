@@ -1,0 +1,57 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "training-load-dashboard"
+version = "0.1.0"
+description = "Session training-load and recovery metrics (sRPE, TRIMP, monotony, Banister fitness–fatigue, and ACWR alternatives) with an offline static dashboard."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Zijun Liu" }]
+requires-python = ">=3.10"
+keywords = [
+    "training-load",
+    "TRIMP",
+    "sRPE",
+    "ACWR",
+    "EWMA",
+    "recovery",
+    "sports-science",
+    "athlete-monitoring",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering",
+]
+dependencies = [
+    "numpy>=1.24",
+    "pandas>=2.0",
+    "matplotlib>=3.7",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7.0"]
+
+[project.scripts]
+training-load-dashboard = "training_load_dashboard.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/liuzijunnn-ops/training-load-dashboard"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+"*" = ["py.typed"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

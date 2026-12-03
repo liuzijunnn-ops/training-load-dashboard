@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+title: "training-load-dashboard: session training-load and recovery metrics with an offline static dashboard"
+message: If you use this software, please cite it and the original method papers listed in the README.
+type: software
+authors:
+  - family-names: Liu
+    given-names: Zijun
+license: MIT
+version: 0.1.0
+repository-code: "https://github.com/liuzijunnn-ops/training-load-dashboard"
+date-released: "2026-12-03"

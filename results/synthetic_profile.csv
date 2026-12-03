@@ -1,0 +1,2 @@
+athlete_id,sex,age_yr,hr_rest,hr_max,data_source,note
+SYNTH-01,male,28,52,188,synthetic-demo,Invented demonstration athlete; not a real person.
